@@ -1,16 +1,17 @@
 const express = require("express");
 const router = express.Router();
+const posts = require("../posts")
 
 /* Index */
 router.get("/", (req, res) => {
 
-    res.send("Show all posts here")
+    res.json(posts)
 })
 
 /* Show */
 router.get("/:id", (req, res) => {
 
-    res.send(`Show the drink with id: ${req.params.id}`)
+    res.json(posts.find(post => post.id === req.params.id))
 })
 
 /* Store */
