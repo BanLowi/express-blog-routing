@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const posts = require("../posts")
+const posts = require("../posts");
 
 /* Index */
 router.get("/", (req, res) => {
@@ -10,8 +10,10 @@ router.get("/", (req, res) => {
 
 /* Show */
 router.get("/:id", (req, res) => {
+    const findPost = posts.find(post => post.id == req.params.id)
+    console.log(findPost);
 
-    res.json(posts.find(post => post.id === req.params.id))
+    res.json(findPost)
 })
 
 /* Store */
